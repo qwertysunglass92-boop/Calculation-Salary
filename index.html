@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SH Transport</title>
+<style>
+body{background:#101827;color:white;font-family:Arial;padding:20px}
+h2{text-align:center}
+.card{background:#1e293b;padding:20px;border-radius:15px}
+input,button{width:100%;padding:14px;margin:10px 0;box-sizing:border-box;border-radius:8px;border:0;font-size:18px}
+button{background:#22c55e;color:white;font-weight:bold}
+h1{color:#4ade80;text-align:center}
+</style>
+</head>
+<body>
+<h2>SH TRANSPORT</h2>
+<div class="card">
+<h3>Sistem Kira Gaji Lori</h3>
+<label>Jumlah trip</label>
+<input id="trip" type="number" value="26">
+<label>Bayaran satu trip (RM)</label>
+<input id="rate" type="number" value="230">
+<label>Potongan (RM)</label>
+<input id="potong" type="number" value="0">
+<button onclick="kira()">KIRA GAJI</button>
+<h1 id="hasil">RM 0.00</h1>
+</div>
+<script>
+function kira(){
+let t=Number(document.getElementById('trip').value);
+let r=Number(document.getElementById('rate').value);
+let p=Number(document.getElementById('potong').value);
+document.getElementById('hasil').innerText='RM '+(t*r-p).toFixed(2);
+}
+</script>
+</body>
+</html>
